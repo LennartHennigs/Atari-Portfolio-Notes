@@ -8,7 +8,9 @@ Atari-Portfolio-Notes/wiki
 
 FILES
   CONFIG.SYS    FILES, BUFFERS, COUNTRY
-  AUTOEXEC.BAT  starts UPDT107.COM
+  AUTOEXEC.BAT  runs BIOSVER, then
+                UPDT107 and PORTDIV
+                on old BIOS only
   UPDATES\      Atari's update programs
                 (UPDT104, UPDT107) and
                 PORTDIV.COM
@@ -23,6 +25,10 @@ TOOLS
 Copy the files to drive A: (the
 memory card) with the parallel
 interface.
+
+For AUTOEXEC.BAT, put BIOSVER.COM,
+UPDT107.COM and PORTDIV.COM in the
+root of drive A:.
 
 Not everything here has been tested
 on a real Portfolio. See the wiki.

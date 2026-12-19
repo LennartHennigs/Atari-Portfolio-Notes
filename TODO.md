@@ -9,7 +9,7 @@ Nothing is verified on a real Portfolio unless it says so.
 
 - [ ] Overclock line: "6.6,144M" is garbled. +33 % of 4.9152 MHz is 6.5536 MHz. Check the real crystal value.
 - [ ] Which assembler were the Portfolio add-ons written with? Name it under "Programming Tools" (only A86 is listed).
-- [ ] Which BIOS needs `UPDT104.COM` and which `UPDT107.COM`? The wiki AUTOEXEC uses `UPDT107` only.
+- [x] `UPDT104` vs `UPDT107`: disassembly shows 107 is 104 plus the INT 24h and INT 13h patches; both patch only BIOS < 1.090. `UPDT107` fits all older BIOS. What each patch fixes is not analysed.
 
 ## Wiki: errors fixed
 
@@ -45,7 +45,7 @@ Nothing is verified on a real Portfolio unless it says so.
 - [ ] `CLAUDE.md` says "DB25 female"; the wiki's Pi guide uses a male breakout and the PCB footprint is male. Confirm the connector you bought.
 - [ ] `TODO.md`: ROM quirks checked only on BIOS 1.072 in the emulator (the recorded HPC-004 may be 1.052/1.056); 512 KB models untested.
 - [ ] `tools/biosver/` in esp-pofo is a copy of `TOOLS/BIOSVER.*` here; keep one as the master.
-- [ ] `LennartHennigs/transfolio` fork: timestamp 20 years off (`tm_year + 1900 - 2000`) and seconds not halved. Source: send side `src/transfolio.c:561`, receive side line 760 uses base 1980. Likely fix: `- 1980` and `tm_sec / 2`. Do it after a hardware `DIR` check confirms the 1980 base.
+- [ ] `LennartHennigs/transfolio` fork: timestamp 20 years off (`tm_year + 1900 - 2000`) and seconds not halved. Source: send side `src/transfolio.c:561`, receive side line 760 uses base 1980. Likely fix: `- 1980` and `tm_sec / 2`. The bug is confirmed on a real Portfolio.
 
 ## Check of the 20+ suggested changes (2026-12-19)
 
