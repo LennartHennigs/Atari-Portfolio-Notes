@@ -1,0 +1,46 @@
+BIOSVER.COM
+
+Sets ERRORLEVEL to the BIOS version
+of the Portfolio, so that a batch
+file can decide what to run.
+
+VER only prints the version as text.
+DOS on the Portfolio has no FIND and
+VER sets no ERRORLEVEL, so a batch
+file cannot read the version from it.
+
+USE
+  biosver
+  if errorlevel 255 goto skip
+  if errorlevel 130 goto skip
+  updt107
+  portdiv
+  :skip
+
+ERRORLEVEL = number after the dot
+  BIOS 1.052 -> 52
+  BIOS 1.056 -> 56
+  BIOS 1.072 -> 72
+  BIOS 1.130 -> 130
+  BIOS 1.133 -> 133
+  not found  -> 255
+
+IF ERRORLEVEL n is true when the
+level is n OR HIGHER. Test the
+highest value first.
+
+HOW
+Scans the BIOS ROM (E000:0000 to
+E000:FFFF) for the text "1.ddd$"
+that VER prints. 81 bytes.
+
+STATUS
+Tested only on BIOS 1.072, in an
+emulator (Portfoliator running the
+real ROM). The other versions are
+assumed to store the version the
+same way. NOT tested on a real
+Portfolio.
+
+SOURCE
+BIOSVER.A86 (A86 assembler).

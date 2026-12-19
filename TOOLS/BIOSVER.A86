@@ -1,0 +1,60 @@
+; BIOSVER.COM - sets ERRORLEVEL to the Portfolio BIOS minor version, for AUTOEXEC.BAT
+;   1.052 -> 52, 1.056 -> 56, 1.072 -> 72, 1.130 -> 130, 1.133 -> 133; 255 = not found.
+; It scans the BIOS ROM (E000:0000-FFFF) for the '$'-terminated "1.ddd" string that VER prints.
+; Checked on the real ROM 1.072 in Portfoliator only (string at E000:2EFE and E000:9A57), not on 1.052/1.056/1.130/1.133 or hardware.
+;   IF ERRORLEVEL n is true when the level is >= n, so test the highest first:
+;     biosver
+;     if errorlevel 255 goto done
+;     if errorlevel 130 goto done      <- 1.130+: no UPDATE/PORTDIV
+;     a:\updt107
+;     a:\portdiv
+;     :done
+; Assemble: A86 BIOSVER.A86  (A86 runs on the Portfolio itself, or under DOSBox-X)
+
+        org     100h
+
+        mov     ax,0e000h
+        mov     es,ax
+        xor     di,di
+        cld
+        mov     cx,0fff0h               ; bytes left to scan
+
+next:   or      cx,cx
+        jz      notfound
+        mov     al,'1'
+        repne   scasb                   ; DI = byte after the '1'
+        jne     notfound
+        cmp     byte es:[di],'.'
+        jne     next
+        push    di
+        inc     di
+        xor     bx,bx
+        mov     dx,3                    ; three digits
+
+dig:    mov     al,es:[di]
+        inc     di
+        sub     al,'0'
+        cmp     al,9
+        ja      bad
+        shl     bx,1                    ; bx = bx*10 + digit
+        mov     si,bx
+        shl     bx,1
+        shl     bx,1
+        add     bx,si
+        mov     ah,0
+        add     bx,ax
+        dec     dx
+        jnz     dig
+        cmp     byte es:[di],'$'
+        jne     bad
+        pop     di
+        mov     al,bl
+        jmp     short quit
+
+bad:    pop     di
+        jmp     short next
+
+notfound:
+        mov     al,255
+quit:   mov     ah,4ch
+        int     21h
