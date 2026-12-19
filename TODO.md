@@ -3,7 +3,7 @@
 Open items for the wiki (`wiki/Home.md`, a separate git repo, ignored here via `.git/info/exclude`)
 and this repository. Cross-check of 2026-12-19 against the esp-pofo project and pofowiki.
 Nothing is verified on a real Portfolio unless it says so.
-`[x]` = in `wiki/Home.md` in the working tree, **not committed or pushed yet**.
+`[x]` = in `wiki/Home.md`, committed but **not pushed yet**.
 
 ## Needs an answer from you
 
@@ -45,20 +45,15 @@ Nothing is verified on a real Portfolio unless it says so.
 - [ ] `CLAUDE.md` says "DB25 female"; the wiki's Pi guide uses a male breakout and the PCB footprint is male. Confirm the connector you bought.
 - [ ] `TODO.md`: ROM quirks checked only on BIOS 1.072 in the emulator (the recorded HPC-004 may be 1.052/1.056); 512 KB models untested.
 - [ ] `tools/biosver/` in esp-pofo is a copy of `TOOLS/BIOSVER.*` here; keep one as the master.
-- [ ] `LennartHennigs/transfolio` fork: timestamp 20 years off (`tm_year + 1900 - 2000`) and seconds not halved. Fix after a hardware `DIR` check confirms the 1980 base.
-
-## This repo
-
+- [ ] `LennartHennigs/transfolio` fork: timestamp 20 years off (`tm_year + 1900 - 2000`) and seconds not halved. Source: send side `src/transfolio.c:561`, receive side line 760 uses base 1980. Likely fix: `- 1980` and `tm_sec / 2`. Do it after a hardware `DIR` check confirms the 1980 base.
 
 ## Check of the 20+ suggested changes (2026-12-19)
 
 Items 1-18, 21-23 of the list are applied or tracked above; 19 and 20 were dropped by decision.
 Still open from that check:
 
-- [ ] Intro date: see "Intro date" above (the 03/22 vs "late 2022" mismatch is only half fixed). -> 9/22
 - [ ] Overclock line "6.6,144M" is still in `Home.md` (item 5, needs your answer).
 - [ ] Transfolio date/time bug: you asked to mention it, but the wiki says nothing. The Pi steps use `skudi/transfolio`; the 20-years-off timestamp is in your fork (see esp-pofo section). Add a note once the 1980 base is confirmed on hardware.
 - [ ] `FN+O` shortcut in `Home.md`: never checked against a source.
 - [ ] HPC-004-512 video (`youtube.com/watch?v=e7jp3VnlqmM`) not watched; the 512 KB facts rest on pofowiki alone.
-- [ ] The new Display, Emulators and Programming Tools sections were not re-linted after the last edit round.
-- [ ] Commit `wiki/Home.md` (uncommitted; wiki branch is `master`) and push both repos. The wiki push goes live at once.
+- [ ] Both repos are committed, not pushed. Rename the wiki branch `master` -> `main` first. The wiki push goes live at once.
