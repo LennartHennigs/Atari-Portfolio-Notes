@@ -49,14 +49,13 @@ Nothing is verified on a real Portfolio unless it says so.
 
 ## This repo
 
-- [ ] `README.md` links to `.../AtariPortfolio/wiki` (old repo name). Point it at `Atari-Portfolio-Notes/wiki`.
 
 ## Check of the 20+ suggested changes (2026-12-19)
 
 Items 1-18, 21-23 of the list are applied or tracked above; 19 and 20 were dropped by decision.
 Still open from that check:
 
-- [ ] Intro date: see "Intro date" above (the 03/22 vs "late 2022" mismatch is only half fixed).
+- [ ] Intro date: see "Intro date" above (the 03/22 vs "late 2022" mismatch is only half fixed). -> 9/22
 - [ ] Overclock line "6.6,144M" is still in `Home.md` (item 5, needs your answer).
 - [ ] Transfolio date/time bug: you asked to mention it, but the wiki says nothing. The Pi steps use `skudi/transfolio`; the 20-years-off timestamp is in your fork (see esp-pofo section). Add a note once the 1980 base is confirmed on hardware.
 - [ ] `FN+O` shortcut in `Home.md`: never checked against a source.
