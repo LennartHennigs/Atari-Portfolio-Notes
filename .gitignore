@@ -8,3 +8,14 @@
 
 # Separate git repo (the GitHub wiki)
 wiki/
+
+# The lab (lab/setup-lab.sh): Portfoliator and the ROM files are not ours; cards are built
+lab/portfoliator/
+lab/build/
+roms/
+
+# Host test builds
+test/build/
+test/tools_tests
+test/tools_tests.dSYM/
+__pycache__/

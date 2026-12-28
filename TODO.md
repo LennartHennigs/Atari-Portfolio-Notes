@@ -56,3 +56,8 @@ Still open from that check:
 - [ ] `FN+O` shortcut in `Home.md`: never checked against a source.
 - [ ] HPC-004-512 video (`youtube.com/watch?v=e7jp3VnlqmM`) not watched; the 512 KB facts rest on pofowiki alone.
 - [ ] Both repos are committed, not pushed. Rename the wiki branch `master` -> `main` first. The wiki push goes live at once.
+
+## TOOLS
+
+- [ ] **4DIP: edit inside the line** (added 2026-12-27): Left / Right (and Home / End / Del) at the prompt, insert mode only. Needs a cursor apart from the length (BX is both today), shifting the rest of the line on typing / Backspace and printing it again, then stepping back with 08h; Tab, history and Enter put the cursor at the end. Estimate ~150-250 B more, all resident (~1.8 KB). Limit: 08h does not go up a screen row on a wrapped line (INT 10h cursor positioning, ~60 B more). Check first that the Portfolio sends scan codes 4Bh / 4Dh for Left / Right.
+- [ ] Not run on a real Portfolio: BOOT, 4DIP, TSRS, ISFRAGD and BIOSVER are tested in the host 8086 emulator (`make -C test`) and on ROM 1.072 in Portfoliator (`lab/`) only.

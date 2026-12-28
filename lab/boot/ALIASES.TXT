@@ -1,0 +1,3 @@
+c cls
+d dir
+- cd ..

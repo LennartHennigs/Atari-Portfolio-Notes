@@ -17,10 +17,20 @@ FILES
   TOOLS\        small helper programs
                 for the Portfolio
 
-TOOLS
+TOOLS (each in its folder, with its
+readme NAME.TXT)
   BIOSVER.COM   BIOS version as
-                ERRORLEVEL, see
-                BIOSVER.TXT
+                ERRORLEVEL
+  4DIP.COM      command history,
+                aliases and Tab
+                completion at the
+                DOS prompt
+  TSRS.COM      resident programs
+                and free memory
+  ISFRAGD.COM   files stored in more
+                than one piece
+  BOOT.COM      restart: warm, or
+                BOOT /C cold
 
 Copy the files to drive A: (the
 memory card) with the parallel

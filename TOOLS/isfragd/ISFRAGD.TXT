@@ -1,0 +1,30 @@
+ISFRAGD.COM - which files are stored in more than one piece?
+
+  ISFRAGD [d:] [name]
+
+Checks every file on the drive (default: the current one), folders
+included, and lists those whose clusters are not one unbroken run.
+With a name only the files of that name are checked, in any folder
+(no path): ISFRAGD CHESS.RUN, ISFRAGD B: *.RUN, C*.R?N. A name
+without extension means no extension. Nothing found: "No such file",
+ERRORLEVEL 2.
+
+  D:\GAMES\CHESS.RUN  3 parts
+  1 of 12 files
+
+Why: a .RUN program (RUN X, INT 21h AH=4Bh AL=80h) runs straight from
+the card and needs consecutive clusters; COPY does not promise that.
+A listed file can be made whole by copying it to a fresh disk, or
+delete it and copy it again after the other files are gone.
+
+ERRORLEVEL: 0 none fragmented, 1 at least one, 2 disk not readable,
+name not found, or not FAT12 (cards and ESPDISK images are;
+128/256/512-byte sectors).
+
+Read only (INT 25h). Not resident. Needs ~16 KB of free memory.
+Not tried on a real Portfolio: host 8086 emulator only.
+
+ISFRAGD /V prints the version (ISFRAGD 1.0 - L. Hennigs) and
+does nothing else.
+
+12/2026 - L. Hennigs

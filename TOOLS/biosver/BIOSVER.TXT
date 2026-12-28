@@ -1,0 +1,38 @@
+BIOSVER.COM - which BIOS version does this Portfolio have?
+
+  BIOSVER
+
+Prints the version it found ("BIOS 1.072", or "BIOS version not
+found") and sets ERRORLEVEL, so a batch file can decide what to
+load:
+
+  BIOS 1.052    52
+  BIOS 1.056    56
+  BIOS 1.072    72
+  BIOS 1.130   130
+  BIOS 1.133   133
+  other        254   (a version this program does not know)
+  not found    255
+
+IF ERRORLEVEL n is true for n and everything above it, so test the
+highest number first. Example for AUTOEXEC.BAT, which runs two
+patches on older BIOS versions only (1.130 and later must not
+get them):
+
+  BIOSVER
+  IF ERRORLEVEL 130 GOTO DONE
+  A:\UPDATE
+  A:\PORTDIV
+  :DONE
+
+(254 and 255 also go to DONE: an unknown BIOS is not patched.)
+
+How: it looks in the BIOS ROM for the version text that VER shows.
+Read only, 236 bytes, not resident.
+Tried on BIOS 1.072 in an emulator only, not on the other versions
+and not on a real Portfolio.
+
+BIOSVER /V prints the version (BIOSVER 1.0 - L. Hennigs) and
+does nothing else.
+
+12/2026 - L. Hennigs

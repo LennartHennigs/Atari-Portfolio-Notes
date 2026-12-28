@@ -1,0 +1,114 @@
+4DIP - command history, aliases and Tab completion for DOS
+==========================================================
+
+4DIP.COM stays in memory (about 1.6 KB) and gives the DOS prompt
+a command history, short names (aliases) for commands and, as
+4DOS does, file names completed with Tab. It used to be called
+CMDHIST.
+
+Install
+-------
+
+    4DIP                 history only
+    4DIP ALIASES.TXT     history and aliases from a file
+
+Run it once, for example from AUTOEXEC.BAT: it says "4DIP v1.0
+installed.". Run it again to remove it ("4DIP removed."): the
+history and the aliases are gone then. If another resident program
+hooked the same DOS call after 4DIP, the second call does not find
+it and loads a new copy on top: remove that program first.
+
+Keys at the prompt
+------------------
+
+    Tab        complete the last word to a file name; again:
+               the next name that fits (round)
+    Shift-Tab  the name before
+    Up         the previous command (newest first)
+    Down       the next command
+    Backspace  delete the last character
+    Esc        clear the line
+
+The last 10 commands are kept. The history is a ring: Up past
+the oldest command shows the newest, Down on the empty line
+shows the oldest. Esc does not change the place in the history.
+
+Only commands of 31 characters or fewer are kept (longer ones
+still run). A command is kept as you typed it, not as the alias
+expanded it. The history is in memory only: a reset clears it.
+
+There is no cursor movement inside the line (no Home, End, left
+or right arrow, Del or insert). Ctrl-C and other control keys
+are ignored.
+
+Tab completion
+--------------
+
+Tab looks at the last word of the line and puts the first file
+name that starts with it in its place:
+
+    type re<Tab>       type README.TXT
+    dir co<Tab><Tab>   the second name starting with CO
+    cd ga<Tab>         cd GAMES
+    type a:\re<Tab>    type a:\README.TXT
+
+What you typed up to the last \ or : stays, the name after it
+is replaced. A word without a dot looks for NAME*.*, one with a
+dot for NAME.EX* (so c*.s finds CONFIG.SYS). A folder gets no \ at
+the end (4DOS adds one, but DIP-DOS refuses CD GAMES\): type the
+\ yourself to go on into it, then Tab again. The . and .. folders
+are skipped. Without a match the line stays as it is. Any other
+key ends the round: the next Tab starts on the word as it is
+then. Shift-Tab is the PC's key code; it is not checked on a real
+Portfolio keyboard yet.
+
+A line that goes on in the next screen row is not wiped from the row
+above (DOS itself has the same limit). The screen may show old text
+then; the command that runs is the right one.
+
+Aliases
+-------
+
+The alias file is a plain text file, one alias per line:
+
+    dd dir a:
+    ll dir /w
+    pp dir > nul
+
+The first word is the name (1 to 8 characters, upper or lower
+case does not matter), the rest of the line is what it stands
+for. Each line ends with CR LF. A 1Ah (Ctrl-Z) byte or the end
+of the file ends the list. The file is read once, at install,
+up to 512 bytes; change it and run 4DIP again after a reset.
+
+An alias works only as the first word of the line. What you type
+after it is added to the end:
+
+    dd /w      runs   dir a: /w
+
+The replaced line is never shown. Redirection (> nul) in the
+replacement is handled by DOS as usual. There are no parameters
+(%1) yet.
+
+Aliases apply to every program that asks DOS for a line, not only
+to the DOS prompt: a program that asks you for a name will get an
+alias replaced if you type one.
+
+Notes
+-----
+
+It hooks INT 21h function 0Ah (buffered line input) and reads the
+keys with INT 16h. It uses the caller's stack. Input redirected
+from a file (PROGRAM < FILE) is left to DOS. Tab asks DOS for the
+names (find first / next) with its own DTA and gives the caller's
+back.
+
+Tried by hand in an emulator with the real ROM 1.072
+(Portfoliator) and in the host 8086 emulator (make -C test), not
+on a real Portfolio. Source: 4DIP.ASM
+(NASM), TOOLS/4dip/build.sh.
+
+4DIP /V prints the version (4DIP 1.0 - L. Hennigs) and
+does nothing else.
+
+12/2026 - L. Hennigs

@@ -1,0 +1,34 @@
+BOOT - restart the Portfolio from the DOS prompt
+================================================
+
+    BOOT        warm start, as Ctrl-Alt-Del
+    BOOT /C     cold start
+
+A warm start keeps the RAM: drive C:, the files on it and the clock
+stay, CONFIG.SYS and AUTOEXEC.BAT run again. Use it after changing
+C:\CONFIG.SYS or C:\AUTOEXEC.BAT, or to load the resident programs
+(4DIP, ESPPRN) afresh.
+
+A cold start is what the Portfolio does after the power was gone:
+drive C: is formatted, everything on it is lost. Copy what you want
+to keep to A: (or to D:, the bridge's drive) first.
+
+Before the restart BOOT writes DOS's disk buffers out, so nothing
+still waiting for A:, C: or D: is lost. A file a program still has
+open is not closed: end the program first.
+
+How: it sets the word at 0040:0072 (1234h for a warm start, 0 for a
+cold one) and jumps to FFFF:0000, as on a PC. The ROM's start-up code
+reads that word to tell Ctrl-Alt-Del from a program's restart.
+
+Anything else on the command line shows the usage and ends with
+ERRORLEVEL 1, without a restart.
+
+Read in the disassembly of ROM 1.072 and tried in an emulator
+(Portfoliator) and the host 8086 emulator, not on a real Portfolio
+and not on other ROM versions. 221 bytes, not resident.
+
+BOOT /V prints the version (BOOT 1.0 - L. Hennigs) and
+does nothing else.
+
+12/2026 - L. Hennigs

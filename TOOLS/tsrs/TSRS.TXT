@@ -1,0 +1,38 @@
+TSRS - which programs stay in memory, and how much do they use?
+
+  TSRS
+
+Lists every resident program (TSR) with its memory in bytes, then what
+they use together and how much memory is free:
+
+  ESPPRN           880 bytes
+  4DIP            1584 bytes
+  Total used      2464 bytes
+  Free           77856 bytes
+
+The size is what DOS has set aside for the program: all its memory
+blocks, each with DOS's own 16-byte header. So it is a little more
+than the program's readme says.
+
+Free is what programs can use after TSRS has ended. DOS itself and
+COMMAND.COM are in neither number.
+
+The name is the program's file name, as DOS stores it with the
+program's settings (environment). A program that gave that memory back
+is shown with the name in its block header, if it has one, otherwise
+as "(no name)".
+
+Not listed: COMMAND.COM, TSRS itself, and device drivers from
+CONFIG.SYS (ESPDISK.SYS): DOS does not keep their size. If another
+program started the DOS prompt you type at, that program is listed.
+
+ERRORLEVEL: 0 ok, 1 "Memory chain damaged": a program wrote over DOS's
+memory list. Restart the Portfolio.
+
+644 bytes, not resident. Tested in the host 8086 emulator and on BIOS
+1.072 in an emulator (Portfoliator), not on a real Portfolio.
+
+TSRS /V prints the version (TSRS 1.0 - L. Hennigs) and
+does nothing else.
+
+12/2026 - L. Hennigs

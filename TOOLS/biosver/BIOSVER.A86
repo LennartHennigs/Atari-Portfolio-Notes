@@ -1,0 +1,112 @@
+; BIOSVER.COM - prints the Portfolio BIOS version ("BIOS 1.072") and sets ERRORLEVEL to its minor version, for AUTOEXEC.BAT
+;   1.052 -> 52, 1.056 -> 56, 1.072 -> 72, 1.130 -> 130, 1.133 -> 133;
+;   254 = a version not in the list below (known), 255 = no version found.
+; It scans the BIOS ROM (E000:0000-FFFF) for the '$'-terminated "1.ddd" string that VER prints.
+; Tested in the host 8086 emulator (make -C test) with made-up ROM texts;
+; prints "BIOS 1.ddd" as found (also for 254), or "BIOS version not found".
+; checked on the real ROM 1.072 in Portfoliator only (string at E000:2EFE and E000:9A57), not on 1.052/1.056/1.130/1.133 or hardware.
+;   IF ERRORLEVEL n is true when the level is >= n, so test the highest first:
+;     biosver
+;     if errorlevel 130 goto done      <- 1.130+, unknown or not found: no UPDATE/PORTDIV
+;     a:\update
+;     a:\portdiv
+;     :done
+; Assemble: TOOLS/biosver/build.sh (A86 in DOSBox-X)
+
+        org     100h
+
+        cld
+        mov     si,81h                  ; /V anywhere in the tail (DIP-DOS may put " .COM" first): the version and end
+vscan:  lodsb
+        cmp     al,13
+        je      novs
+        cmp     al,'/'
+        jne     vscan
+        lodsb
+        or      al,20h
+        cmp     al,'v'
+        jne     vscan
+        mov     dx,offset m_ver
+        mov     ah,9
+        int     21h
+        mov     ax,4c00h
+        int     21h
+novs:
+        mov     ax,0e000h
+        mov     es,ax
+        xor     di,di
+        cld
+        mov     cx,0fff0h               ; bytes left to scan
+
+next:   or      cx,cx
+        jz      notfound
+        mov     al,'1'
+        repne   scasb                   ; DI = byte after the '1'
+        jne     notfound
+        cmp     byte es:[di],'.'
+        jne     next
+        push    di
+        inc     di
+        xor     bx,bx
+        mov     dx,3                    ; three digits
+
+dig:    mov     al,es:[di]
+        inc     di
+        sub     al,'0'
+        cmp     al,9
+        ja      bad
+        shl     bx,1                    ; bx = bx*10 + digit
+        mov     si,bx
+        shl     bx,1
+        shl     bx,1
+        add     bx,si
+        mov     ah,0
+        add     bx,ax
+        dec     dx
+        jnz     dig
+        cmp     byte es:[di],'$'
+        jne     bad
+        pop     di
+        mov     si,offset known
+        mov     cx,5
+chk:    cmp     bx,[si]                 ; the whole number: 1.308 is not 52
+        je      hit
+        inc     si
+        inc     si
+        loop    chk
+        mov     al,254
+        jmp     short show
+hit:    mov     al,bl
+show:   push    ax                      ; the code; print "BIOS 1.ddd" as found
+        mov     dx,offset m_bios
+        mov     ah,9
+        int     21h
+        dec     di                      ; DI = the '1'
+        mov     cx,5
+pr:     mov     dl,es:[di]
+        inc     di
+        mov     ah,2
+        int     21h
+        loop    pr
+        mov     dx,offset m_crlf
+        mov     ah,9
+        int     21h
+        pop     ax
+        jmp     short quit
+
+bad:    pop     di
+        jmp     short next
+
+notfound:
+        mov     dx,offset m_none
+        mov     ah,9
+        int     21h
+        mov     al,255
+quit:   mov     ah,4ch
+        int     21h
+
+known   dw      52, 56, 72, 130, 133
+m_bios  db      'BIOS $'
+m_none  db      'BIOS version not found'
+m_crlf  db      13,10,'$'
+m_ver   db      'BIOSVER 1.0 - L. Hennigs',13,10,'$'      ; VERSION: bump it with every change (shown by /V)
